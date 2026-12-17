@@ -9,7 +9,6 @@ int main(int argc, char *argv[])
 
     char *file = argc >= 2 ? argv[1] : "examples/toml.c";
 
-
     const char *base = nob_path_name(file);
 
     Nob_String_View name = nob_sv_from_cstr(base);

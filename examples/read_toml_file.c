@@ -1,3 +1,8 @@
+/*
+* Read from a .toml file
+*   To run this program run it as ./build/read_toml_file <path_to_toml_file>
+*/
+
 #include <stdbool.h>
 #include <stdio.h>
 
@@ -7,9 +12,17 @@
 
 int main(int argc, char *argv[])
 {
-    char *path = argc >= 2 ? argv[1] : ".";
+    if (argc < 2) {
+        fprintf(stderr, "No toml file found\n");
+        return 1;
+    }
+    char *path = argv[1];
+
+    // Initialize the toml_table struct by parsing the file
     struct toml_table *t = toml_parse_file(path);
 
+
+    // Initialize the variables as in the toml file
     const char *var1 = "";
     int var2 = 0;
     double var3 = 0.0;
@@ -23,6 +36,7 @@ int main(int argc, char *argv[])
     fprintf(stderr, "Values from toml file\n");
     fprintf(stderr, "var1 = %s\nvar2 = %d\nvar3 = %lf\nvar4 = %s\n", var1, var2, var3, var4 ? "true" : "false");
 
+    // DO NOT forget this
     toml_free(t);
     return 0;
 }

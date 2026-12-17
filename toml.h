@@ -167,6 +167,7 @@ static char *toml__unquote(char *value)
     return value;
 }
 
+// This function parses the toml file and returns the toml_table struct
 struct toml_table *toml_parse_file(const char *path)
 {
     FILE *f = fopen(path, "r");
@@ -230,6 +231,7 @@ struct toml_table *toml_parse_file(const char *path)
     return t;
 }
 
+// Make sure you do this to free the toml_table
 void toml_free(struct toml_table *t)
 {
     if (!t) {
@@ -257,12 +259,16 @@ static const char *toml__find_raw(const struct toml_table *t, const char *sectio
     return NULL;
 }
 
+
+// Get string (char *) values from the toml file
 const char *toml_get_string(const struct toml_table *t, const char *section, const char *key, const char *def)
 {
     const char *v = toml__find_raw(t, section, key);
     return v ? v : def;
 }
 
+
+// Get integer values from the toml file
 long toml_get_int(const struct toml_table *t, const char *section, const char *key, long def)
 {
     const char *v = toml__find_raw(t, section, key);
@@ -286,6 +292,7 @@ long toml_get_int(const struct toml_table *t, const char *section, const char *k
     return result;
 }
 
+// Get double values from the toml file
 double toml_get_double(const struct toml_table *t, const char *section, const char *key, double def)
 {
     const char *v = toml__find_raw(t, section, key);
@@ -312,6 +319,7 @@ double toml_get_double(const struct toml_table *t, const char *section, const ch
     return result;
 }
 
+// Get boolean values from the toml file
 bool toml_get_bool(const struct toml_table *t, const char *section, const char *key, bool def)
 {
     const char *v = toml__find_raw(t, section, key);
