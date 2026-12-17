@@ -1,0 +1,7 @@
+[header 1]
+var1 = "Out 1"
+var2 = 23 
+
+[header 2]
+var3 = 25.6 
+var4 = false 
