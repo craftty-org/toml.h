@@ -1,6 +1,6 @@
 # `toml.h`
 
-A header-only file for working with `.toml` files in C.
+A header-only file for working with `.toml` files in C/C++.
 
 ## How to Use
 
