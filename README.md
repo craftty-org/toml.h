@@ -22,3 +22,8 @@ The run the examples as
 ./nob example/read_toml_file.c       # Or whatever example you want to run
 ```
 
+# In the Wild
+
+`toml.h` is being used in the following projects:
+
+1. [`miru`](https://codeberg.org/Vaishnav-Sabari-Girish/miru)
