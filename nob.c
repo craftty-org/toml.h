@@ -1,3 +1,4 @@
+#include <stdio.h>
 #define NOB_IMPLEMENTATION
 #include "nob.h"
 
@@ -7,7 +8,12 @@ int main(int argc, char *argv[])
 {
     NOB_GO_REBUILD_URSELF(argc, argv);
 
-    char *file = argc >= 2 ? argv[1] : "examples/toml.c";
+    if (argc < 2) {
+        fprintf(stderr, "No file argument passed\n");
+        fprintf(stderr, "Please pass a file to compile\n");
+        return 1;
+    }
+    char *file = argv[1];
 
     const char *base = nob_path_name(file);
 
